@@ -392,6 +392,22 @@
       }, previewPopup ? 1500 : 13000);
     })();
   </script>
+  <script>
+    // Canopi Discuss on the home page (the Canopi web embed, same as desirableproperties.org). Allowed domains and page
+    // rules for the embed instance live in canopi.live admin (Decentralized Intelligence Agency community). Off while
+    // CANOPI_ID is empty. ?discuss=1 opens the sidebar on load.
+    (function () {
+      var CANOPI_ID = '';
+      if (!CANOPI_ID) return;
+      var s = document.createElement('script');
+      s.src = 'https://api.canopi.live/embed/v1.js';
+      s.async = true;
+      s.setAttribute('data-canopi-id', CANOPI_ID);
+      s.setAttribute('data-canopi-theme', 'dark');
+      s.setAttribute('data-canopi-auto-open', 'discuss');
+      document.head.appendChild(s);
+    })();
+  </script>
   <script
     id="estate-chrome"
     src="/assets/estate-chrome.js?v=20261113"
