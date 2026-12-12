@@ -143,6 +143,17 @@
     .lock-note { font-size: 0.88rem; color: var(--soft); margin: 0; }
     .lock-note a { color: var(--brass); }
 
+    /* Investigations in preparation (pages under /investigations/) */
+    .inv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+    .inv-card {
+      display: flex; flex-direction: column; padding: 1.3rem 1.4rem; border-radius: 18px; border: 1px solid var(--line);
+      background: var(--card); color: var(--ink); text-decoration: none; transition: border-color 0.15s ease;
+    }
+    .inv-card:hover { border-color: rgba(217, 178, 106, 0.45); }
+    .inv-card p { margin: 0 0 0.9rem; color: var(--muted); }
+    .inv-card .inv-more { margin-top: auto; color: var(--cyan); font-weight: 600; font-size: 0.95rem; }
+    .card-tag--soft { color: var(--brass); background: var(--brass-soft); border: 1px solid rgba(217, 178, 106, 0.4); }
+
     /* Waitlist (same Gov Hub join as theoverweb.org) */
     .waitlist-card {
       padding: clamp(1.5rem, 4vw, 2.4rem); border-radius: 20px; border: 1px solid var(--line);
@@ -191,6 +202,7 @@
       .hero-mark { order: -1; width: min(60%, 14rem); }
       .grid-3 { grid-template-columns: 1fr; max-width: 30rem; }
       .feature { grid-template-columns: 1fr; }
+      .inv-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .site-nav a:not(.nav-cta) { display: none; }
@@ -291,6 +303,20 @@
             <a class="btn btn-primary" href="https://beta.decentralizedintel.agency/">Open the archive &rarr;</a>
             <p class="lock-note">Password protected: enter the access phrase you were given. No phrase yet? <a href="#waitlist">Join the waitlist</a>.</p>
           </div>
+        </div>
+        <div class="inv-grid">
+          <a class="inv-card" href="/investigations/macron-v-owens/">
+            <span><span class="card-tag card-tag--soft">In preparation</span></span>
+            <h3>Macron v. Owens</h3>
+            <p>What was said on the record in the dispute between the Macrons and Candace Owens, set beside the court record.</p>
+            <span class="inv-more">About this investigation &rarr;</span>
+          </a>
+          <a class="inv-card" href="/investigations/epstein-files-act/">
+            <span><span class="card-tag card-tag--soft">In preparation</span></span>
+            <h3>Epstein Files Transparency Act</h3>
+            <p>What the law requires, what the Justice Department released and withheld, and the disputes that followed.</p>
+            <span class="inv-more">About this investigation &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
