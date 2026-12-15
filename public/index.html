@@ -343,9 +343,9 @@
           <li><strong>Free speech</strong>Ideas are tested in the open, not shut down.</li>
         </ul>
         <!-- Join: the Gov Hub button goes to this page's waitlist form, which signs up to the Gov Hub "DIA Updates List" on the
-             Decentralized Intelligence layer. The Canopi button should be a sign-in link that adds the person to the Canopi
-             community "Decentralized Intelligence Agency" (02b65f1b-2bee-4d41-87bd-72e6b3fa6437), as on Regenworld; until it is
-             set, it goes to app.canopi.live. -->
+             Decentralized Intelligence layer. The Canopi button opens the Canopi sidebar on this page
+             (assets/canopi-embed.js): signing in there joins the embed's community. If the embed has not loaded it goes to
+             app.canopi.live. -->
         <div class="feature layer">
           <div>
             <span class="card-tag">Join the layer</span>
@@ -357,7 +357,7 @@
             </ul>
           </div>
           <div class="feature-side">
-            <a class="btn btn-primary" id="join-canopi" href="https://app.canopi.live/" rel="noopener">Join on Canopi &rarr;</a>
+            <a class="btn btn-primary" id="join-canopi" href="https://app.canopi.live/" rel="noopener" data-canopi-open>Join on Canopi &rarr;</a>
             <a class="btn btn-secondary" href="#waitlist">Join on the Gov Hub &rarr;</a>
           </div>
         </div>
@@ -469,22 +469,7 @@
       }, previewPopup ? 1500 : 13000);
     })();
   </script>
-  <script>
-    // Canopi Discuss on the home page (the Canopi web embed, same as desirableproperties.org). Allowed domains and page
-    // rules for the embed instance live in canopi.live admin (Decentralized Intelligence Agency community). Off while
-    // CANOPI_ID is empty. ?discuss=1 opens the sidebar on load.
-    (function () {
-      var CANOPI_ID = '44a9e46e-4fd9-4853-86e2-fd3f6d0e9fe8';
-      if (!CANOPI_ID) return;
-      var s = document.createElement('script');
-      s.src = 'https://api.canopi.live/embed/v1.js';
-      s.async = true;
-      s.setAttribute('data-canopi-id', CANOPI_ID);
-      s.setAttribute('data-canopi-theme', 'dark');
-      s.setAttribute('data-canopi-auto-open', 'discuss');
-      document.head.appendChild(s);
-    })();
-  </script>
+  <script src="/assets/canopi-embed.js?v=20261215"></script>
   <script
     id="estate-chrome"
     src="/assets/estate-chrome.js?v=20261113"
