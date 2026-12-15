@@ -154,6 +154,13 @@
     .inv-card .inv-more { margin-top: auto; color: var(--cyan); font-weight: 600; font-size: 0.95rem; }
     .card-tag--soft { color: var(--brass); background: var(--brass-soft); border: 1px solid rgba(217, 178, 106, 0.4); }
 
+    /* Membership */
+    .principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.8rem 0 0; padding: 0; list-style: none; }
+    .principles li { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--muted); font-size: 0.95rem; }
+    .principles strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 0.2rem; }
+    .layer { margin-top: 1.6rem; }
+    .layer .feature-side .btn { width: 100%; }
+
     /* Waitlist (same Gov Hub join as theoverweb.org) */
     .waitlist-card {
       padding: clamp(1.5rem, 4vw, 2.4rem); border-radius: 20px; border: 1px solid var(--line);
@@ -203,6 +210,7 @@
       .grid-3 { grid-template-columns: 1fr; max-width: 30rem; }
       .feature { grid-template-columns: 1fr; }
       .inv-grid { grid-template-columns: 1fr; }
+      .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .site-nav a:not(.nav-cta) { display: none; }
@@ -227,6 +235,7 @@
     <nav class="site-nav" aria-label="Primary">
       <a href="#method">Method</a>
       <a href="#archive">Archive</a>
+      <a href="#membership">Membership</a>
       <a href="#waitlist" class="nav-cta">Join<span class="cta-long"> the waitlist</span></a>
     </nav>
   </header>
@@ -321,6 +330,40 @@
       </div>
     </section>
 
+    <section id="membership">
+      <div class="section-inner">
+        <span class="section-label">Membership</span>
+        <h2>Anyone can be a member</h2>
+        <p class="lead">Membership is open in principle to anyone whose beliefs align with the DIA's and whose work in the world reflects them. There is no credential to earn and no one to ask. Membership shows in what you do.</p>
+        <p class="fine">The name comes from Candace Owens, who gave it to the viewers who investigate and send her tips. <a href="/in-her-words/">Read what she has said about it, in her words</a>. We are a self-proclaimed, independent member: <a href="/independence/">not affiliated with her or with any other DI agent or agency</a>.</p>
+        <ul class="principles">
+          <li><strong>Claims apart from evidence</strong>What was said is kept separate from what the record shows.</li>
+          <li><strong>Sources in the open</strong>Anyone can follow a finding back to where it came from.</li>
+          <li><strong>Open to examination</strong>Nothing is settled because of who said it.</li>
+          <li><strong>Free speech</strong>Ideas are tested in the open, not shut down.</li>
+        </ul>
+        <!-- Join: the Gov Hub button goes to this page's waitlist form, which signs up to the Gov Hub "DIA Updates List" on the
+             Decentralized Intelligence layer. The Canopi button should be a sign-in link that adds the person to the Canopi
+             community "Decentralized Intelligence Agency" (02b65f1b-2bee-4d41-87bd-72e6b3fa6437), as on Regenworld; until it is
+             set, it goes to app.canopi.live. -->
+        <div class="feature layer">
+          <div>
+            <span class="card-tag">Join the layer</span>
+            <h3>The Decentralized Intelligence layer</h3>
+            <p>Members can also join the Decentralized Intelligence layer, powered by Canopi and the Gov Hub.</p>
+            <ul>
+              <li><strong>Canopi</strong> lets members discuss and add context to any page they're investigating.</li>
+              <li><strong>The Gov Hub</strong> is where the layer's members propose, discuss and decide together.</li>
+            </ul>
+          </div>
+          <div class="feature-side">
+            <a class="btn btn-primary" id="join-canopi" href="https://app.canopi.live/" rel="noopener">Join on Canopi &rarr;</a>
+            <a class="btn btn-secondary" href="#waitlist">Join on the Gov Hub &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="waitlist">
       <div class="section-inner">
         <div class="waitlist-card">
@@ -337,7 +380,7 @@
           <p class="waitlist-msg waitlist-msg--error" id="waitlist-error" role="alert" hidden></p>
           <p class="waitlist-msg waitlist-msg--ok" id="waitlist-ok" role="status" hidden></p>
           <p class="fine creator-line"><strong>Make videos or write about the case?</strong> Put your channel or site in the note and we'll get you in early.</p>
-          <p class="fine">Your address stays with the DIA waitlist on Gov Hub and is never sold.</p>
+          <p class="fine">Your address stays with the DIA waitlist on the Gov Hub's Decentralized Intelligence layer and is never sold.</p>
         </div>
       </div>
     </section>
@@ -360,11 +403,11 @@
   </div>
 
   <footer class="site-footer">
-    <p>Decentralized Intelligence Agency · decentralizedintel.agency</p>
+    <p>Decentralized Intelligence Agency · decentralizedintel.agency · <a href="/independence/">Independent. Not affiliated.</a></p>
   </footer>
 
   <script>
-    // Gov Hub waitlist "DIA Updates List" on the "Decentralized Intelligence Agency" layer. Signs up on this page; Gov Hub emails a
+    // Gov Hub waitlist "DIA Updates List" on the "Decentralized Intelligence" layer. Signs up on this page; Gov Hub emails a
     // confirmation link. POST /api/waitlists/<id>/join-email/ (no auth; Gov Hub must allow this origin in
     // _WAITLIST_EMAIL_CORS_ORIGINS). The same waitlist opens as a popup 13 seconds after a visitor's first load
     // (once per browser). Same pattern as theoverweb.org.
