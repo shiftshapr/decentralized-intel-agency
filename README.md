@@ -17,6 +17,14 @@ Same pattern as [nft.xowlz.com](https://nft.xowlz.com):
 
 Previously this domain proxied the full Canopi app. It now serves the DIA landing only. Use [app.canopi.live](https://app.canopi.live) for the main Canopi web app.
 
+## Visit counting
+
+`assets/visit.js` counts pages opened and waitlist sign-ups for the private DIA dashboard. It sends the page's path, the
+`?via=` tag of the link that brought the visitor and the referring site's name to the archive's Worker
+(`beta.decentralizedintel.agency/api/visit`, code in shiftshapr/agent-lab). No cookies, no IP addresses kept, and nothing
+is sent for browsers that ask not to be tracked. To leave your own visits out, open any page once with `?nocount=1`.
+New pages need the same `<script>` line in `<head>`.
+
 ## Local dev
 
 ```bash

@@ -225,6 +225,7 @@
       .btn:hover { transform: none; }
     }
   </style>
+  <script src="/assets/visit.js?v=20261223" data-endpoint="https://beta.decentralizedintel.agency/api/visit" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -441,6 +442,7 @@
               if (!res.ok) throw new Error(res.b.error || 'Something went wrong. Please try again.');
               form.reset();
               store(SEEN, '1');
+              if (window.diaVisit) window.diaVisit('join'); // assets/visit.js: which post brought this sign-up
               show(okEl, res.b.info || 'Check your inbox and click the link to confirm your place.');
             })
             .catch(function (x) { show(errEl, x && x.message && x.message !== 'Failed to fetch' ? x.message : 'Something went wrong. Please try again.'); })
